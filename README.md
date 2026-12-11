@@ -56,7 +56,7 @@ pytest -q
 
 ## Demo
 
-Video: _link added on submission_ (file: `video/readycheck-demo.mp4`)
+Video (90 s): [video/readycheck-demo.mp4](video/readycheck-demo.mp4)
 
 Recorded run log: [`runs/demo-run.json`](runs/demo-run.json)
 
