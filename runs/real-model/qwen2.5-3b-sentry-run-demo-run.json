@@ -1,0 +1,458 @@
+{
+  "verdict": {
+    "verdict": "not_ready",
+    "score_percent": 10,
+    "top_fixes": [
+      "Fix: README says what it does",
+      "Fix: README has run instructions",
+      "Fix: README links a demo",
+      "Fix: README is honest about limitations",
+      "Fix: LICENSE present"
+    ],
+    "summary": "Deterministic fallback (model reply did not validate)."
+  },
+  "info": {
+    "fallback_used": true,
+    "raw_text": "openminion: [act] repeated identical tool calls detected without reaching a final answer.",
+    "error": "Reply did not validate against Verdict: 1 validation error for Verdict\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='openminion: [act] repeat...eaching a final answer.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid",
+    "seconds": 904.9
+  },
+  "events": [
+    {
+      "t": 1797005424.06,
+      "tool": "readiness_score",
+      "args": {
+        "path": "examples/sample-submission"
+      },
+      "seconds": 0.003,
+      "result_preview": "{'checks': {'README present': True, 'README says what it does': False, 'README has run instructions': False, 'README links a demo': False, 'README is honest about limitations': False, 'LICENSE present': False, 'Tests present': False, 'Dependency manifest present': False, 'No committed .env file': Fa"
+    },
+    {
+      "t": 1797005495.03,
+      "tool": "readme_report",
+      "args": {
+        "path": "examples/sample-submission"
+      },
+      "seconds": 0.0,
+      "result_preview": "{'found': True, 'file': 'README.md', 'word_count': 14, 'sections': {'what_it_does': False, 'how_to_run': False, 'demo': False, 'limitations': False, 'license': False}, 'commands': []}"
+    },
+    {
+      "t": 1797005500.66,
+      "tool": "secret_scan",
+      "args": {
+        "path": "examples/sample-submission"
+      },
+      "seconds": 0.0,
+      "result_preview": "{'count': 1, 'findings': [{'file': 'src/app.py', 'line': 3, 'kind': 'OpenAI-style key'}]}"
+    },
+    {
+      "t": 1797005717.76,
+      "tool": "read_file",
+      "args": {
+        "path": "examples/sample-submission",
+        "relative_path": "README.md"
+      },
+      "seconds": 0.0,
+      "result_preview": "# Coffee Tipper\n\nA tiny app that lets people tip a barista.\n\nIt works great.\n"
+    },
+    {
+      "t": 1797005743.16,
+      "tool": "readme_report",
+      "args": {
+        "path": "examples/sample-submission"
+      },
+      "seconds": 0.0,
+      "result_preview": "{'found': True, 'file': 'README.md', 'word_count': 14, 'sections': {'what_it_does': False, 'how_to_run': False, 'demo': False, 'limitations': False, 'license': False}, 'commands': []}"
+    }
+  ],
+  "llm_calls": [
+    {
+      "stage": "agent_step_safety_preamble",
+      "seconds": 50.56,
+      "status": 200,
+      "request_bytes": 7180,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 3189,
+      "output_tokens": 82,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 177.88,
+      "status": 200,
+      "request_bytes": 22128,
+      "messages": 4,
+      "tools_offered": 6,
+      "input_tokens": 8925,
+      "output_tokens": 9,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "readiness_score"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "freshness_classifier",
+      "seconds": 18.52,
+      "status": 200,
+      "request_bytes": 2869,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 1237,
+      "output_tokens": 32,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 70.91,
+      "status": 200,
+      "request_bytes": 15264,
+      "messages": 7,
+      "tools_offered": 6,
+      "input_tokens": 4674,
+      "output_tokens": 11,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "readme_report"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 5.59,
+      "status": 200,
+      "request_bytes": 15992,
+      "messages": 9,
+      "tools_offered": 6,
+      "input_tokens": 4712,
+      "output_tokens": 11,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "secret_scan"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 5.69,
+      "status": 200,
+      "request_bytes": 16594,
+      "messages": 11,
+      "tools_offered": 6,
+      "input_tokens": 4751,
+      "output_tokens": 11,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "readiness_score"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "other",
+      "seconds": 22.1,
+      "status": 200,
+      "request_bytes": 2373,
+      "messages": 2,
+      "tools_offered": 0,
+      "input_tokens": 1093,
+      "output_tokens": 92,
+      "finish_reason": "stop",
+      "native_tool_calls": [],
+      "reply_preview": "The hackathon project at the provided path appears to lack a comprehensive README file. The current README does not adequately describe what the project does, how to run it, whether there is a demo available, or any limitations of the project. Additionally, no LICENSE file was found and tests are mi"
+    },
+    {
+      "stage": "closure_judge",
+      "seconds": 97.77,
+      "status": 200,
+      "request_bytes": 11993,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 5104,
+      "output_tokens": 152,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 91.3,
+      "status": 200,
+      "request_bytes": 16459,
+      "messages": 10,
+      "tools_offered": 6,
+      "input_tokens": 5824,
+      "output_tokens": 19,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 25.36,
+      "status": 200,
+      "request_bytes": 11935,
+      "messages": 11,
+      "tools_offered": 6,
+      "input_tokens": 2609,
+      "output_tokens": 11,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "readme_report"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 6.33,
+      "status": 200,
+      "request_bytes": 12663,
+      "messages": 13,
+      "tools_offered": 6,
+      "input_tokens": 2647,
+      "output_tokens": 22,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 16.85,
+      "status": 200,
+      "request_bytes": 13580,
+      "messages": 15,
+      "tools_offered": 6,
+      "input_tokens": 2789,
+      "output_tokens": 21,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 16.93,
+      "status": 200,
+      "request_bytes": 14496,
+      "messages": 17,
+      "tools_offered": 6,
+      "input_tokens": 2930,
+      "output_tokens": 21,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 18.57,
+      "status": 200,
+      "request_bytes": 15410,
+      "messages": 19,
+      "tools_offered": 6,
+      "input_tokens": 3071,
+      "output_tokens": 23,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 20.26,
+      "status": 200,
+      "request_bytes": 16325,
+      "messages": 21,
+      "tools_offered": 6,
+      "input_tokens": 3214,
+      "output_tokens": 23,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 21.35,
+      "status": 200,
+      "request_bytes": 17246,
+      "messages": 23,
+      "tools_offered": 6,
+      "input_tokens": 3357,
+      "output_tokens": 23,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 21.25,
+      "status": 200,
+      "request_bytes": 17512,
+      "messages": 23,
+      "tools_offered": 6,
+      "input_tokens": 3405,
+      "output_tokens": 23,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step_safety_preamble",
+      "seconds": 78.27,
+      "status": 200,
+      "request_bytes": 8775,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 4298,
+      "output_tokens": 127,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step_safety_preamble",
+      "seconds": 47.79,
+      "status": 200,
+      "request_bytes": 9356,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 4416,
+      "output_tokens": 86,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "closure_judge",
+      "seconds": 89.77,
+      "status": 200,
+      "request_bytes": 11724,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 5268,
+      "output_tokens": 120,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step_safety_preamble",
+      "seconds": 64.14,
+      "status": 200,
+      "request_bytes": 8475,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 3711,
+      "output_tokens": 105,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 92.63,
+      "status": 200,
+      "request_bytes": 17789,
+      "messages": 22,
+      "tools_offered": 1,
+      "input_tokens": 5377,
+      "output_tokens": 74,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "save_report"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "freshness_classifier",
+      "seconds": 18.09,
+      "status": 200,
+      "request_bytes": 3201,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 1333,
+      "output_tokens": 36,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step_safety_preamble",
+      "seconds": 57.7,
+      "status": 200,
+      "request_bytes": 8303,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 3631,
+      "output_tokens": 82,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "agent_step",
+      "seconds": 106.89,
+      "status": 200,
+      "request_bytes": 20242,
+      "messages": 22,
+      "tools_offered": 2,
+      "input_tokens": 6415,
+      "output_tokens": 19,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "read_file"
+      ],
+      "reply_preview": ""
+    },
+    {
+      "stage": "freshness_classifier",
+      "seconds": 17.07,
+      "status": 200,
+      "request_bytes": 2862,
+      "messages": 3,
+      "tools_offered": 1,
+      "input_tokens": 1236,
+      "output_tokens": 33,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": [
+        "submit_output"
+      ],
+      "reply_preview": ""
+    }
+  ]
+}

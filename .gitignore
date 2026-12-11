@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+reports/
+runs/*.tmp
+models/
+*.gguf
+# NOTE: examples/sample-submission/.env is committed on purpose (it is a test fixture).
+runs/llm-calls.jsonl

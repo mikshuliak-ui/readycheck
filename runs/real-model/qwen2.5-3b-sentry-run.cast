@@ -1,0 +1,9 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1797005160, "env": {"SHELL": "/bin/bash", "TERM": "linux"}}
+[15.261379, "o", "[readycheck] tap=on -> http://127.0.0.1:8080/v1 sentry=on\r\n"]
+[920.19163, "o", "\r\n=== ReadyCheck verdict ===\r\n"]
+[920.192068, "o", "{\r\n  \"verdict\": \"not_ready\",\r\n  \"score_percent\": 10,\r\n  \"top_fixes\": [\r\n    \"Fix: README says what it does\",\r\n    \"Fix: README has run instructions\",\r\n    \"Fix: README links a demo\",\r\n    \"Fix: README is honest about limitations\",\r\n    \"Fix: LICENSE present\"\r\n  ],\r\n  \"summary\": \"Deterministic fallback (model reply did not validate).\"\r\n}\r\n(took 904.9s, fallback_used=True, stats=None)\r\n"]
+[1095.43705, "o", "\r\n[save turn]"]
+[1095.43736, "o", " openminion: I could not safely update the task conditions. Please restate the current task and its required conditions.\r\n"]
+[1277.471041, "o", "\r\n[follow-up]"]
+[1277.471219, "o", " openminion: I could not safely update the task conditions. Please restate the current task and its required conditions.\r\n"]
+[1277.476115, "o", "\r\n[llm calls by runtime stage] {\"agent_step_safety_preamble\": {\"calls\": 5, \"seconds\": 298.5, \"input_tokens\": 19245}, \"agent_step\": {\"calls\": 15, \"seconds\": 697.9, \"input_tokens\": 64700}, \"freshness_classifier\": {\"calls\": 3, \"seconds\": 53.7, \"input_tokens\": 3806}, \"other\": {\"calls\": 1, \"seconds\": 22.1, \"input_tokens\": 1093}, \"closure_judge\": {\"calls\": 2, \"seconds\": 187.6, \"input_tokens\": 10372}}\r\n"]

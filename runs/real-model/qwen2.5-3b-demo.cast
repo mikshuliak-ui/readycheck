@@ -1,0 +1,7 @@
+{"version": 2, "width": 80, "height": 24, "timestamp": 1796996473, "env": {"SHELL": "/bin/bash", "TERM": "linux"}}
+[2.485496, "o", "[readycheck] tap=on -> http://127.0.0.1:8080/v1 sentry=off\r\n"]
+[1012.689157, "o", "\r\n=== ReadyCheck verdict ===\r\n"]
+[1012.689456, "o", "{\r\n  \"verdict\": \"not_ready\",\r\n  \"score_percent\": 10,\r\n  \"top_fixes\": [\r\n    \"Fix: README says what it does\",\r\n    \"Fix: README has run instructions\",\r\n    \"Fix: README links a demo\",\r\n    \"Fix: README is honest about limitations\",\r\n    \"Fix: LICENSE present\"\r\n  ],\r\n  \"summary\": \"Deterministic fallback (model reply did not validate).\"\r\n}\r\n(took 1010.2s, fallback_used=True, stats=None)\r\n"]
+[1013.023063, "o", "\u001b[2;33m2026-12-11 13:58:06,386 WARNING openminion.modules.context.service: context selection credit failed id=mem_f473626b3638: record not found: mem_f473626b3638\u001b[0m\r\n"]
+[1092.332622, "o", "\u001b[2;33m2026-12-11 13:59:25,696 WARNING openminion.modules.context.service: context selection credit failed id=mem_f473626b3638: record not found: mem_f473626b3638\u001b[0m\r\n"]
+[1231.792931, "o", "\r\n[save turn] openminion: I could not safely update the task conditions. Please restate the current task and its required conditions.\r\n"]

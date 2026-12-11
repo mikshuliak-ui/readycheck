@@ -1,0 +1,10 @@
+{"version": 2, "width": 100, "height": 30, "timestamp": 1797009998, "env": {"SHELL": "/bin/bash", "TERM": "linux"}}
+[2.182349, "o", "[readycheck] tap=on -> http://127.0.0.1:8080/v1 sentry=on\r\n"]
+[409.512593, "o", "\r\n=== ReadyCheck verdict ===\r\n"]
+[409.512802, "o", "{\r\n  \"verdict\": \"not_ready\",\r\n  \"score_percent\": 10,\r\n  \"top_fixes\": [\r\n    \"Fix: README says what it does\",\r\n    \"Fix: README has run instructions\",\r\n    \"Fix: README links a demo\",\r\n    \"Fix: README is honest about limitations\",\r\n    \"Fix: LICENSE present\"\r\n  ],\r\n  \"summary\": \"Deterministic fallback (model reply did not validate).\"\r\n}\r\n(took 407.3s, fallback_used=True, stats=None)\r\n"]
+[594.436926, "o", "\r\n[approval needed] save_report {\"project_name\": \"sample-submission\", \"markdown\": \"\\n# Readiness report\\n\\nVerdict: **not_ready** (10%)\\n\\n- Fix: README says what it do...\"}\r\nauto-approved (READYCHECK_AUTO_APPROVE=1)\r\n"]
+[800.106154, "o", "\r\n[save turn]"]
+[800.106924, "o", " openminion: Report saved as: saved reports/sample-submission-readiness.md\r\n"]
+[1217.811734, "o", "\r\n[follow-up] openminion: To ensure a project is ready for submission and to pass the readiness check, it's important to have no committed `.env` file. This prevents points from being deducted due to its presence in some submissions. Other fixes such as ensuring the README says what it does, having run instructions, linking a demo, honesty about limitations, and the LICENSE are also crucial but less critical compared to excluding any `.env` files."]
+[1217.812044, "o", "\r\n"]
+[1217.818893, "o", "\r\n[llm calls by runtime stage] {\"agent_step_safety_preamble\": {\"calls\": 3, \"seconds\": 204.0, \"input_tokens\": 9786}, \"agent_step\": {\"calls\": 10, \"seconds\": 581.2, \"input_tokens\": 47497}, \"freshness_classifier\": {\"calls\": 3, \"seconds\": 57.9, \"input_tokens\": 3806}, \"other\": {\"calls\": 3, \"seconds\": 58.3, \"input_tokens\": 2482}, \"closure_judge\": {\"calls\": 3, \"seconds\": 310.2, \"input_tokens\": 14479}}\r\n"]
